@@ -7,7 +7,14 @@ type: software
 version: 1.0.0
 license: MIT
 url: "https://doi.org/10.5281/zenodo.21402914"
-doi: "10.5281/zenodo.21402914"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.21402915
+    description: "Archived snapshot of this version (v1.0.0) of the software."
+  - type: doi
+    value: 10.5281/zenodo.21402914
+    description: "Concept DOI: always resolves to the latest archived version."
+
 repository-code: "https://github.com/AlexanderBezrukov/tabular-fairness-repro"
 authors:
   - family-names: Bezrukov
