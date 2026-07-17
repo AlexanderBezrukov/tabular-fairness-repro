@@ -1,13 +1,13 @@
-cff-version: 1.2.0
+cff-version: 1.0.0
 message: >-
   If you use this harness, please cite it and the accompanying survey
   (preferred-citation below).
 title: "Fairness Reproducibility Benchmark Harness"
 type: software
-version: 0.1.0
+version: 1.0.0
 license: MIT
-# TODO: fill in after archiving the release on Zenodo:
-# doi: 10.5281/zenodo.XXXXXXX
+url: "https://doi.org/10.5281/zenodo.21402914"
+doi: "10.5281/zenodo.21402914"
 repository-code: "https://github.com/AlexanderBezrukov/tabular-fairness-repro"
 authors:
   - family-names: Bezrukov

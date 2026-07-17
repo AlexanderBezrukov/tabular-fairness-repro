@@ -1,5 +1,7 @@
 # Fairness Reproducibility Benchmark Harness
 
+[![DOI](https://zenodo.org/badge/1303369006.svg)](https://doi.org/10.5281/zenodo.21402914)
+
 A **config-driven, reproducible** benchmark that consolidates and **reproduces
 existing** bias-detection and mitigation methods on existing, regulation-mapped
 tabular datasets, across three model families, under a repeated-resampling
