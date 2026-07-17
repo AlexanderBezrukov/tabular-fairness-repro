@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: >-
+  If you use this harness, please cite it and the accompanying survey
+  (preferred-citation below).
+title: "Fairness Reproducibility Benchmark Harness"
+type: software
+version: 0.1.0
+license: MIT
+# TODO: fill in after archiving the release on Zenodo:
+# doi: 10.5281/zenodo.XXXXXXX
+repository-code: "https://github.com/AlexanderBezrukov/tabular-fairness-repro"
+authors:
+  - family-names: Bezrukov
+    given-names: Oleksandr
+    email: oleksandr.bezrukov@gssi.it
+    affiliation: "Gran Sasso Science Institute, L'Aquila, Italy"
+  - family-names: Pelliccione
+    given-names: Patrizio
+    email: patrizio.pelliccione@gssi.it
+    affiliation: "Gran Sasso Science Institute, L'Aquila, Italy"
+preferred-citation:
+  type: article
+  title: >-
+    Fairness in High-Risk Tabular Decisions: A Survey of Datasets, Bias
+    Detection, and Mitigation under the EU AI Act
+  authors:
+    - family-names: Bezrukov
+      given-names: Oleksandr
+      affiliation: "Gran Sasso Science Institute, L'Aquila, Italy"
+    - family-names: Pelliccione
+      given-names: Patrizio
+      affiliation: "Gran Sasso Science Institute, L'Aquila, Italy"
+

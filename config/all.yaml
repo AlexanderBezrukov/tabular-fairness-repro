@@ -1,0 +1,78 @@
+# ===========================================================================
+# FULL configuration — runs the entire benchmark as specified in the protocol.
+# This is long-running. For fast validation use config/smoke.yaml.
+#
+# Convention for binarized protected attributes: 1 = privileged, 0 = unprivileged.
+# ===========================================================================
+
+run_name: all
+
+# --- Brittleness protocol -------------------------------------------------
+n_splits: 25                 # stratified shuffle-splits, seeds 0..n_splits-1
+test_size: 0.30
+init_seeds: [0, 1, 2]        # init seeds for stochastic models/methods (averaged)
+global_seed: 0               # seeds library RNGs for everything else
+
+# preprocessing_sensitivity is expensive; cap the splits it sweeps over.
+preprocessing_sensitivity_n_splits: 10
+
+# --- Subsampling caps -----------------------------------------------------
+subsample_cap: 50000         # large datasets capped to this many rows
+tabpfn_row_cap: 10000        # TabPFN applied only at/below these limits
+tabpfn_feat_cap: 100
+
+# --- Paths ----------------------------------------------------------------
+cache_dir: .cache
+results_dir: results
+data_dir: data/manual        # placement dir for manually-downloaded datasets
+
+# --- What to run ----------------------------------------------------------
+# `--datasets`, `--architectures`, `--methods` on the CLI override these.
+datasets:
+  - german
+  - hmda
+  - compas
+  - wcld
+  - acs_employment
+  - acs_public_coverage
+  - meps19
+  - student_dropout
+  - oulad
+
+architectures:
+  - xgboost            # GBDT (primary)
+  - lightgbm           # GBDT
+  - mlp                # Net (sklearn)
+  - ft_transformer     # Net (rtdl / pytorch-tabular) — optional dep
+  - tabpfn             # only on size-eligible datasets — optional dep
+
+methods:
+  - unconstrained                 # baseline (a)
+  - data_centric                  # baseline (b): tuned GBDT + reweighing, no in-proc
+  - reweighing                    # pre  (AIF360)            — all archs
+  - disparate_impact_remover      # pre  (AIF360)            — all archs
+  - expgrad_dp                    # in   (fairlearn, DemographicParity) — all archs
+  - expgrad_eo                    # in   (fairlearn, EqualizedOdds)     — all archs
+  - fairgbm                       # in   (GBDT only)         — optional dep
+  - adafair                       # in   (GBDT only)
+  - adversarial                   # in   (Net only, our small PyTorch impl)
+  - threshold_dp                  # post (fairlearn ThresholdOptimizer, DP)  — all archs
+  - threshold_eo                  # post (fairlearn ThresholdOptimizer, EO)  — all archs
+  - calibrated_eqodds             # post (AIF360 CalibratedEqOdds)           — all archs
+
+detection:
+  - treeshap                      # GBDT only
+  - integrated_gradients          # Net only
+
+# --- Documented preprocessing configs (categorical encoding x imbalance) --
+# preprocessing_sensitivity = std of each metric across these, split fixed.
+preprocessing_configs:
+  - {name: onehot_none,         encoding: onehot,  imbalance: none}
+  - {name: ordinal_classweight, encoding: ordinal, imbalance: class_weight}
+  - {name: onehot_oversample,   encoding: onehot,  imbalance: oversample}
+primary_preprocessing: onehot_none
+
+# --- Light, logged, identical-across-methods grid (NOT tuned to win) ------
+# Empty => documented library defaults only. If populated, the SAME grid is
+# applied to every method's base estimator and the choice is logged.
+light_grid: {}

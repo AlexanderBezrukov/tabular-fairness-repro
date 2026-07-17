@@ -1,0 +1,73 @@
+# ===========================================================================
+# SMOKE configuration — fast end-to-end validation.
+# Auto-download datasets only (German + COMPAS + ACS-Employment), the core
+# feasible method/arch set, and a reduced split count. This is the target of
+# `make reproduce`. It exercises every code path (pre/in/post mitigation,
+# both detection methods, all four LaTeX tables, structural N/A cells) without
+# the multi-hour cost of the full protocol.
+#
+# NOTE: n_splits is reduced from the protocol's 25 to 5 purely for speed of
+# validation. The full protocol (25 splits) lives in config/all.yaml.
+# ===========================================================================
+
+run_name: smoke
+
+n_splits: 5                  # reduced from 25 for fast validation (documented)
+test_size: 0.30
+init_seeds: [0, 1, 2]
+global_seed: 0
+
+preprocessing_sensitivity_n_splits: 5   # match n_splits for complete grid
+
+subsample_cap: 5000          # smoke: small cap for speed (full protocol uses 50k)
+tabpfn_row_cap: 10000
+tabpfn_feat_cap: 100
+
+# Speed knobs (smoke only; full protocol uses library defaults).
+expgrad_max_iter: 5          # fairlearn reductions inner iterations (default 20)
+adversary_epochs: 40
+adversary_warmup: 12
+
+cache_dir: .cache
+results_dir: results
+data_dir: data/manual
+
+datasets:
+  - german
+  - compas
+  - acs_employment
+
+architectures:
+  - xgboost            # GBDT (primary)
+  - lightgbm           # GBDT
+  - mlp                # Net
+  - tabpfn             # TabPFN via tabpfn_client cloud (needs TABPFN_TOKEN); the
+                       #   client defers model choice to the server (model_path="auto");
+                       #   the paper run was served TabPFN v3 (June 2026);
+                       #   only datasets within row/feat caps run, else N/A (structural)
+
+methods:
+  - unconstrained
+  - data_centric
+  - reweighing
+  - disparate_impact_remover
+  - expgrad_dp
+  - expgrad_eo
+  - fairgbm                  # GBDT only (optional dep -> N/A unavailable if missing)
+  - adafair                  # GBDT only; runs in isolated sklearn<1.4 venv
+  - adversarial              # Net only
+  - threshold_dp
+  - threshold_eo
+  - calibrated_eqodds
+
+detection:
+  - treeshap
+  - integrated_gradients
+
+preprocessing_configs:
+  - {name: onehot_none,         encoding: onehot,  imbalance: none}
+  - {name: ordinal_classweight, encoding: ordinal, imbalance: class_weight}
+  - {name: onehot_oversample,   encoding: onehot,  imbalance: oversample}
+primary_preprocessing: onehot_none
+
+light_grid: {}

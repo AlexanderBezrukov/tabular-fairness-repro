@@ -1,0 +1,17 @@
+# Pinned environment for the ISOLATED AdaFair venv (see REPRODUCE.md).
+# AdaFair 0.1.5 needs pre-1.4 scikit-learn internals; this venv provides them
+# without downgrading the main environment. Captured from the validated venv
+# (Python 3.12.13) that produced the paper run.
+#
+#   python3 -m venv .venv_adafair
+#   .venv_adafair/bin/pip install -r requirements-adafair.txt
+
+adafair==0.1.5
+joblib==1.5.3
+numpy==1.26.4
+pandas==3.0.3
+python-dateutil==2.9.0.post0
+scikit-learn==1.3.2
+scipy==1.11.4
+six==1.17.0
+threadpoolctl==3.6.0
