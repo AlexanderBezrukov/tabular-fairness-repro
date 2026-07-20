@@ -44,7 +44,12 @@ pytest==9.0.3
 #     CMAKE_POLICY_VERSION_MINIMUM=3.5 OpenMP_ROOT=$LO \
 #       CPPFLAGS="-I$LO/include" CXXFLAGS="-I$LO/include" LDFLAGS="-L$LO/lib" \
 #       pip install fairgbm/python-package/
-# tabpfn-client==0.3.1     # TabPFN via the PriorLabs cloud API (the module the
+# tabpfn==8.1.0            # TabPFN local open weights — THE configuration the paper
+#   reports (pinned checkpoint tabpfn-v3-classifier-v3_default.ckpt, per-cell
+#   seeds, offline inference; GPU strongly recommended). Weight download needs
+#   a one-time PriorLabs licence acceptance + TABPFN_TOKEN; alternatively seed
+#   the recorded cells: scripts/seed_tabpfn_cache.sh (no licence needed).
+# tabpfn-client==0.3.1     # FALLBACK: TabPFN via the PriorLabs cloud API (the module the
 #   harness imports is `tabpfn_client`); needs an access token in TABPFN_TOKEN
 #   or cfg['tabpfn_token'] (see repro/models.py). Without it, TabPFN cells are
 #   emitted as "N/A (unavailable)". The served model version is set by the

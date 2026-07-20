@@ -11,11 +11,12 @@ CONFIG ?= config/smoke.yaml
 export KMP_DUPLICATE_LIB_OK = TRUE
 export OMP_NUM_THREADS = 1
 
-.PHONY: help reproduce reproduce-all smoke test lock env clean clean-cache
+.PHONY: help reproduce reproduce-paper reproduce-all smoke test lock env clean clean-cache
 
 help:
 	@echo "Targets:"
-	@echo "  make reproduce       # run the SMOKE config end-to-end, emit all 4 .tex tables"
+	@echo "  make reproduce       # fast 3-domain SMOKE config, emit all 4 .tex tables"
+	@echo "  make reproduce-paper # the five-domain PAPER config (config/paper.yaml)"
 	@echo "  make reproduce-all   # run the FULL config (config/all.yaml) — long"
 	@echo "  make test            # run unit tests (metrics + feasibility)"
 	@echo "  make lock            # write a pip freeze lockfile (requirements.lock.txt)"
@@ -26,6 +27,10 @@ help:
 # Acceptance target: smoke run, end-to-end, emits the four LaTeX tables.
 reproduce:
 	$(PYTHON) -m repro.run --config $(CONFIG)
+
+# The five-domain configuration reported in the paper.
+reproduce-paper:
+	$(PYTHON) -m repro.run --config config/paper.yaml
 
 reproduce-all:
 	$(PYTHON) -m repro.run --config config/all.yaml

@@ -1,5 +1,5 @@
 # ===========================================================================
-# SMOKE configuration — fast end-to-end validation.
+# configuration — fast end-to-end validation.
 # Auto-download datasets only (German + COMPAS + ACS-Employment), the core
 # feasible method/arch set, and a reduced split count. This is the target of
 # `make reproduce`. It exercises every code path (pre/in/post mitigation,
@@ -19,11 +19,11 @@ global_seed: 0
 
 preprocessing_sensitivity_n_splits: 5   # match n_splits for complete grid
 
-subsample_cap: 5000          # smoke: small cap for speed (full protocol uses 50k)
+subsample_cap: 5000          
 tabpfn_row_cap: 10000
 tabpfn_feat_cap: 100
 
-# Speed knobs (smoke only; full protocol uses library defaults).
+
 expgrad_max_iter: 5          # fairlearn reductions inner iterations (default 20)
 adversary_epochs: 40
 adversary_warmup: 12

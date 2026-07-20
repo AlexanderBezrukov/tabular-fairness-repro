@@ -1,0 +1,73 @@
+# ===========================================================================
+# PAPER configuration — the exact five-domain run reported in the paper.
+# One fully open dataset per EU AI Act Annex III domain: German Credit
+# (credit), COMPAS (law enforcement), ACS Employment (employment),
+# ACS Public Coverage (health/benefits), Student Dropout (education).
+# validation subset. TabPFN runs locally on pinned open weights (see
+# REPRODUCE.md); without them its cells are emitted as N/A (unavailable),
+# or seed the recorded cells via scripts/seed_tabpfn_cache.sh.
+# ===========================================================================
+
+run_name: paper
+
+n_splits: 5                  # reduced from 25 for fast validation (documented)
+test_size: 0.30
+init_seeds: [0, 1, 2]
+global_seed: 0
+
+preprocessing_sensitivity_n_splits: 5   # match n_splits for complete grid
+
+subsample_cap: 5000  
+tabpfn_row_cap: 10000
+tabpfn_feat_cap: 100
+
+# Speed knobs (paper protocol: one-time stratified ACS draw (disclosed in §8.2)).
+expgrad_max_iter: 5          # fairlearn reductions inner iterations (default 20)
+adversary_epochs: 40
+adversary_warmup: 12
+
+cache_dir: .cache
+results_dir: results
+data_dir: data/manual
+
+datasets:
+  - german
+  - compas
+  - acs_employment
+  - acs_public_coverage
+  - student_dropout
+
+architectures:
+  - xgboost            # GBDT (primary)
+  - lightgbm           # GBDT
+  - mlp                # Net
+  - tabpfn             # TabPFN via tabpfn_client cloud (needs TABPFN_TOKEN); the
+                       #   client defers model choice to the server (model_path="auto");
+                       #   the paper run was served TabPFN v3 (June 2026);
+                       #   only datasets within row/feat caps run, else N/A (structural)
+
+methods:
+  - unconstrained
+  - data_centric
+  - reweighing
+  - disparate_impact_remover
+  - expgrad_dp
+  - expgrad_eo
+  - fairgbm                  # GBDT only (optional dep -> N/A unavailable if missing)
+  - adafair                  # GBDT only; runs in isolated sklearn<1.4 venv
+  - adversarial              # Net only
+  - threshold_dp
+  - threshold_eo
+  - calibrated_eqodds
+
+detection:
+  - treeshap
+  - integrated_gradients
+
+preprocessing_configs:
+  - {name: onehot_none,         encoding: onehot,  imbalance: none}
+  - {name: ordinal_classweight, encoding: ordinal, imbalance: class_weight}
+  - {name: onehot_oversample,   encoding: onehot,  imbalance: oversample}
+primary_preprocessing: onehot_none
+
+light_grid: {}

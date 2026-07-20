@@ -1,16 +1,13 @@
-cff-version: 1.0.0
+cff-version: 1.0.1
 message: >-
   If you use this harness, please cite it and the accompanying survey
   (preferred-citation below).
 title: "Fairness Reproducibility Benchmark Harness"
 type: software
-version: 1.0.0
+version: 1.0.1
 license: MIT
 url: "https://doi.org/10.5281/zenodo.21402914"
 identifiers:
-  - type: doi
-    value: 10.5281/zenodo.21402915
-    description: "Archived snapshot of this version (v1.0.0) of the software."
   - type: doi
     value: 10.5281/zenodo.21402914
     description: "Concept DOI: always resolves to the latest archived version."
@@ -28,8 +25,7 @@ authors:
 preferred-citation:
   type: article
   title: >-
-    Fairness in High-Risk Tabular Decisions: A Survey of Datasets, Bias
-    Detection, and Mitigation under the EU AI Act
+    Fairness in High-Risk Tabular Decisions under the EU AI Act: A Survey
   authors:
     - family-names: Bezrukov
       given-names: Oleksandr

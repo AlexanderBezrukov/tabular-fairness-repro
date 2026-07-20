@@ -1,1 +1,1 @@
-{"status": "error", "metrics": {"bal_acc": NaN, "roc_auc": NaN, "dp_diff": NaN, "eo_diff": NaN, "calib_ece": NaN, "di_ratio": NaN, "worst_subgroup": NaN}, "runtime_s": 1.052049160003662}
+{"status": "ok", "metrics": {"bal_acc": 0.7989435918951338, "roc_auc": 0.881311868096009, "dp_diff": 0.19197367461986603, "eo_diff": 0.2296637582210339, "calib_ece": 0.06509318580734078, "di_ratio": 0.6724640494526659, "worst_subgroup": 0.25129032258064515}, "runtime_s": 11.274293422698975}

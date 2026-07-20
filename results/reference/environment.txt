@@ -1,5 +1,4 @@
 repro version: 0.1.0
-timestamp_utc_note: stamped by caller (Date.now unavailable in-harness)
 python: 3.12.13 (main, Mar 25 2026, 03:16:06) [Clang 22.1.1 ]
 executable: [redacted for privacy — local path / employer-internal package unrelated to this harness; see CHANGES.md §2.5]
 platform: macOS-26.3-arm64-arm-64bit
@@ -7,7 +6,7 @@ machine: arm64
 global_seed: 0
 n_splits: 5  test_size: 0.3
 init_seeds: [0, 1, 2]
-datasets: ['german', 'compas', 'acs_employment']
+datasets: ['german', 'compas', 'acs_employment', 'acs_public_coverage', 'student_dropout']
 architectures: ['xgboost', 'lightgbm', 'mlp', 'tabpfn']
 methods: ['unconstrained', 'data_centric', 'reweighing', 'disparate_impact_remover', 'expgrad_dp', 'expgrad_eo', 'fairgbm', 'adafair', 'adversarial', 'threshold_dp', 'threshold_eo', 'calibrated_eqodds']
 
@@ -60,6 +59,7 @@ comm==0.2.3
 [redacted for privacy — local path / employer-internal package unrelated to this harness; see CHANGES.md §2.5]
 [redacted for privacy — local path / employer-internal package unrelated to this harness; see CHANGES.md §2.5]
 [redacted for privacy — local path / employer-internal package unrelated to this harness; see CHANGES.md §2.5]
+concept-erasure==0.2.4
 cons==0.4.7
 contourpy==1.3.3
 coreforecast==0.0.17

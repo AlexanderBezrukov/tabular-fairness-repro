@@ -8,45 +8,71 @@
 \toprule
 Dataset & Method & disp.(DP) & disp.(EO) & rank-inst. & preproc-sens. \\
 \midrule
-German Credit & Unconstrained & 0.055 & 0.048 & 0.900 & 0.034 \\
- & Data-centric & 0.033 & 0.027 & 0.850 & 0.029 \\
- & Reweighing & 0.036 & 0.048 & 0.750 & 0.035 \\
- & DI Remover & 0.042 & 0.064 & 0.750 & 0.036 \\
- & ExpGrad (DP) & 0.010 & 0.029 & 0.750 & 0.032 \\
- & ExpGrad (EO) & 0.050 & 0.073 & 0.750 & 0.033 \\
+German Credit & Unconstrained & 0.064 & 0.047 & 0.850 & 0.033 \\
+ & Data-centric & 0.017 & 0.025 & 0.850 & 0.029 \\
+ & Reweighing & 0.041 & 0.035 & 0.850 & 0.036 \\
+ & DI Remover & 0.042 & 0.064 & 0.850 & 0.035 \\
+ & ExpGrad (DP) & 0.015 & 0.057 & 0.800 & 0.034 \\
+ & ExpGrad (EO) & 0.044 & 0.068 & 0.700 & 0.032 \\
  & FairGBM & 0.051 & 0.056 & 1.000 & 0.032 \\
  & AdaFair & 0.016 & 0.022 & 0.600 & 0.029 \\
  & Adversarial & 0.065 & 0.029 & 1.000 & 0.037 \\
- & ThreshOpt (DP) & 0.056 & 0.121 & 0.600 & 0.061 \\
- & ThreshOpt (EO) & 0.033 & 0.042 & 0.650 & 0.037 \\
- & Calib. EqOdds & 0.036 & 0.066 & 0.650 & 0.037 \\
+ & ThreshOpt (DP) & 0.056 & 0.103 & 0.550 & 0.064 \\
+ & ThreshOpt (EO) & 0.033 & 0.039 & 0.750 & 0.037 \\
+ & Calib. EqOdds & 0.053 & 0.066 & 0.650 & 0.036 \\
 \midrule
-COMPAS & Unconstrained & 0.038 & 0.052 & 0.050 & 0.026 \\
- & Data-centric & 0.020 & 0.018 & 0.700 & 0.021 \\
- & Reweighing & 0.037 & 0.025 & 0.700 & 0.024 \\
- & DI Remover & 0.024 & 0.023 & 0.550 & 0.020 \\
- & ExpGrad (DP) & 0.020 & 0.024 & 0.700 & 0.015 \\
- & ExpGrad (EO) & 0.051 & 0.020 & 0.800 & 0.019 \\
+COMPAS & Unconstrained & 0.047 & 0.051 & 0.100 & 0.025 \\
+ & Data-centric & 0.020 & 0.028 & 0.800 & 0.021 \\
+ & Reweighing & 0.040 & 0.025 & 0.750 & 0.024 \\
+ & DI Remover & 0.031 & 0.023 & 0.450 & 0.019 \\
+ & ExpGrad (DP) & 0.024 & 0.024 & 0.700 & 0.017 \\
+ & ExpGrad (EO) & 0.037 & 0.020 & 0.650 & 0.020 \\
  & FairGBM & 0.131 & 0.128 & 0.800 & 0.033 \\
  & AdaFair & 0.020 & 0.008 & 0.600 & 0.028 \\
  & Adversarial & 0.024 & 0.049 & 0.200 & 0.104 \\
- & ThreshOpt (DP) & 0.031 & 0.027 & 0.800 & 0.020 \\
- & ThreshOpt (EO) & 0.045 & 0.022 & 0.750 & 0.019 \\
- & Calib. EqOdds & 0.036 & 0.054 & 0.100 & 0.027 \\
+ & ThreshOpt (DP) & 0.025 & 0.027 & 0.800 & 0.017 \\
+ & ThreshOpt (EO) & 0.038 & 0.016 & 0.800 & 0.019 \\
+ & Calib. EqOdds & 0.044 & 0.054 & 0.100 & 0.025 \\
 \midrule
-ACS Employment & Unconstrained & 0.014 & 0.018 & 0.700 & 0.015 \\
- & Data-centric & 0.012 & 0.018 & 0.850 & 0.013 \\
- & Reweighing & 0.010 & 0.015 & 0.900 & 0.012 \\
- & DI Remover & 0.015 & 0.014 & 0.700 & 0.015 \\
- & ExpGrad (DP) & 0.006 & 0.012 & 0.800 & 0.016 \\
- & ExpGrad (EO) & 0.014 & 0.019 & 0.800 & 0.013 \\
+ACS Employment & Unconstrained & 0.014 & 0.018 & 0.600 & 0.015 \\
+ & Data-centric & 0.009 & 0.017 & 0.800 & 0.013 \\
+ & Reweighing & 0.009 & 0.010 & 0.850 & 0.013 \\
+ & DI Remover & 0.015 & 0.014 & 0.700 & 0.016 \\
+ & ExpGrad (DP) & 0.008 & 0.015 & 0.750 & 0.017 \\
+ & ExpGrad (EO) & 0.011 & 0.021 & 0.750 & 0.014 \\
  & FairGBM & 0.014 & 0.014 & 0.900 & 0.013 \\
  & AdaFair & 0.355 & 0.609 & 1.000 & 0.144 \\
  & Adversarial & 0.037 & 0.025 & 1.000 & 0.020 \\
- & ThreshOpt (DP) & 0.015 & 0.013 & 0.650 & 0.031 \\
- & ThreshOpt (EO) & 0.019 & 0.024 & 0.800 & 0.016 \\
- & Calib. EqOdds & 0.020 & 0.020 & 0.800 & 0.024 \\
+ & ThreshOpt (DP) & 0.015 & 0.013 & 0.600 & 0.030 \\
+ & ThreshOpt (EO) & 0.019 & 0.018 & 0.800 & 0.017 \\
+ & Calib. EqOdds & 0.020 & 0.020 & 0.850 & 0.023 \\
+\midrule
+ACS Public Cov. & Unconstrained & 0.027 & 0.023 & 0.550 & 0.028 \\
+ & Data-centric & 0.025 & 0.018 & 0.900 & 0.023 \\
+ & Reweighing & 0.013 & 0.028 & 0.800 & 0.026 \\
+ & DI Remover & 0.023 & 0.030 & 0.550 & 0.029 \\
+ & ExpGrad (DP) & 0.018 & 0.021 & 0.650 & 0.027 \\
+ & ExpGrad (EO) & 0.011 & 0.016 & 0.800 & 0.037 \\
+ & FairGBM & 0.035 & 0.021 & 1.000 & 0.025 \\
+ & AdaFair & 0.011 & 0.038 & 0.600 & 0.041 \\
+ & Adversarial & 0.080 & 0.043 & 0.000 & 0.064 \\
+ & ThreshOpt (DP) & 0.027 & 0.034 & 0.800 & 0.035 \\
+ & ThreshOpt (EO) & 0.023 & 0.011 & 0.800 & 0.029 \\
+ & Calib. EqOdds & 0.030 & 0.032 & 0.650 & 0.036 \\
+\midrule
+Student Dropout & Unconstrained & 0.014 & 0.019 & 0.400 & 0.011 \\
+ & Data-centric & 0.023 & 0.016 & 0.700 & 0.011 \\
+ & Reweighing & 0.029 & 0.017 & 0.650 & 0.010 \\
+ & DI Remover & 0.031 & 0.013 & 0.450 & 0.010 \\
+ & ExpGrad (DP) & 0.058 & 0.071 & 0.300 & 0.030 \\
+ & ExpGrad (EO) & 0.017 & 0.027 & 0.450 & 0.012 \\
+ & FairGBM & 0.016 & 0.010 & 0.800 & 0.014 \\
+ & AdaFair & 0.023 & 0.020 & 0.800 & 0.016 \\
+ & Adversarial & 0.005 & 0.016 & 0.200 & 0.016 \\
+ & ThreshOpt (DP) & 0.026 & 0.040 & 0.200 & 0.027 \\
+ & ThreshOpt (EO) & 0.035 & 0.016 & 0.850 & 0.014 \\
+ & Calib. EqOdds & 0.015 & 0.017 & 0.500 & 0.011 \\
 \bottomrule
 \end{tabularx}
-\par\vspace{2pt}\footnotesize Mean Kendall-$\tau$ of per-split method rankings vs.\ aggregate (by DP-diff): ACS Employment: 0.470, COMPAS: 0.710, German Credit: 0.444.
+\par\vspace{2pt}\footnotesize Mean Kendall-$\tau$ of per-split method rankings vs.\ aggregate (by DP-diff): ACS Employment: 0.487, ACS Public Cov.: 0.598, COMPAS: 0.721, German Credit: 0.425, Student Dropout: 0.767.
 \end{table}

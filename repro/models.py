@@ -44,7 +44,10 @@ class ModelSpec:
 
     @property
     def available(self) -> bool:
-        return self.requires is None or _has(self.requires)
+        # `requires` may list alternatives separated by "|" (any one suffices).
+        if self.requires is None:
+            return True
+        return any(_has(m) for m in self.requires.split("|"))
 
 
 # --------------------------------------------------------------------------- #
@@ -91,16 +94,32 @@ _TABPFN_AUTHED = False
 
 
 def _tabpfn(seed: int, cfg: dict):  # pragma: no cover - optional dep / cloud
-    """TabPFN via the PriorLabs cloud client (`tabpfn_client`).
+    """TabPFN.
 
-    Model selection: ``TabPFNClassifier()`` defaults to ``model_path="auto"``,
-    so the PriorLabs server chooses the served model (the pinned 0.3.1 client
-    supports v2/v2.5/v2.6/v3 checkpoints). The run that produced the shipped
-    cache and the paper's tables was served TabPFN v3 (June 2026).
+    Preferred path: the LOCAL open-weights package (``tabpfn``), with the
+    checkpoint pinned explicitly (cfg ``tabpfn_model_path``, default: the v3
+    default classifier) so the executed model is version-fixed, recorded in
+    the environment, and runs offline. Downloading the weights requires a
+    one-time PriorLabs licence acceptance and a TABPFN_TOKEN; inference
+    afterwards needs no network.
 
-    Authenticates once per process with a token from cfg['tabpfn_token'] or the
+    Fallback: the PriorLabs cloud client (``tabpfn_client``), where
+    ``model_path="auto"`` defers model selection to the service (the pinned
+    0.3.1 client supports v2/v2.5/v2.6/v3 checkpoints). The June 2026 run
+    that produced the original cached responses was served TabPFN v3.
+
+    Cloud auth: once per process, token from cfg['tabpfn_token'] or the
     TABPFN_TOKEN env var (obtain via `tabpfn_client.get_access_token()`).
     """
+    if _has("tabpfn"):
+        from tabpfn import TabPFNClassifier as LocalTabPFN
+
+        return LocalTabPFN(
+            model_path=cfg.get("tabpfn_model_path",
+                               "tabpfn-v3-classifier-v3_default.ckpt"),
+            device=cfg.get("tabpfn_device", "auto"),
+            random_state=seed,
+        )
     global _TABPFN_AUTHED
     import tabpfn_client
 
@@ -120,9 +139,9 @@ REGISTRY: dict[str, ModelSpec] = {
     "mlp":      ModelSpec("mlp",      "net",  None,    _mlp,  False, True),
     "ft_transformer": ModelSpec("ft_transformer", "net", "rtdl_revisiting_models",
                                 _ft_transformer, True, True),
-    # TabPFN cloud inference is deterministic -> stochastic=False (avoids 3x
-    # redundant, credit-consuming cloud calls per cell).
-    "tabpfn":   ModelSpec("tabpfn",   "tabpfn", "tabpfn_client", _tabpfn, False, False),
+    # TabPFN inference is deterministic given the pinned checkpoint/seed ->
+    # stochastic=False (also avoids 3x redundant cloud calls on the fallback).
+    "tabpfn":   ModelSpec("tabpfn",   "tabpfn", "tabpfn|tabpfn_client", _tabpfn, False, False),
 }
 
 

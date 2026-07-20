@@ -19,27 +19,30 @@ those cells (rather than getting honest `N/A (unavailable)` markers) needs:
 
 - **FairGBM** — no macOS arm64 wheel; build from source (exact commands in the
   comment block of `requirements.txt`).
-- **TabPFN** — the `tabpfn_client` cloud client (`pip install
-  tabpfn-client==0.3.1`) plus an access token in the `TABPFN_TOKEN` env var
-  (obtain via `tabpfn_client.get_access_token()`). TabPFN inference runs on
-  the PriorLabs cloud and consumes account credits. Model-version provenance:
-  the served model is chosen by the PriorLabs service, not pinned by the
-  client (`TabPFNClassifier()` defaults to `model_path="auto"`); the paper
-  run was served the **TabPFN v3** model (June 2026). The served version is
-  not recorded inside the run artifacts themselves — the cache cells hold
-  only status/metrics/runtime (see VERIFICATION.md M15). **You do not need
-  any of this to reproduce the paper's TabPFN cells** — see the next
+- **TabPFN (the configuration the paper reports)** — the local open-weights
+  package (`pip install tabpfn==8.1.0`). The harness pins the checkpoint
+  explicitly (`tabpfn-v3-classifier-v3_default.ckpt`; override via
+  `tabpfn_model_path` in the config, device via `tabpfn_device`) and seeds
+  every cell, so inference is offline and version-fixed. Downloading the
+  weights requires a one-time PriorLabs licence acceptance
+  (https://ux.priorlabs.ai, Licenses tab) and an API key in `TABPFN_TOKEN`
+  for the download only; afterwards no network is needed. A GPU is strongly
+  recommended: the reference cells were computed on an NVIDIA H100 in
+  ≈ 5.2 h; CPU works but is far slower. If the local package is absent, the
+  harness falls back to the `tabpfn_client` cloud API (the June 2026 run
+  used it; its responses are archived — see VERIFICATION.md). **You do not
+  need any of this to reproduce the paper's TabPFN cells** — see the next
   subsection.
 
-### Reproducing the TabPFN cells without a token
+### Reproducing the TabPFN cells without a licence, token, or GPU
 
-The paper run's 540 recorded TabPFN cells are shipped in
-`results/reference/tabpfn_cache/`. Seed them into the run cache and the
-harness reuses them instead of calling the cloud:
+The paper run's 900 recorded TabPFN cells (all five domains, local pinned
+weights) are shipped in `results/reference/tabpfn_cache/`. Seed them into
+the run cache and the harness reuses them:
 
 ```bash
 scripts/seed_tabpfn_cache.sh
-make reproduce            # full paper tables, TabPFN column included, no cloud calls
+make reproduce-paper      # full paper tables, TabPFN column included, offline
 ```
 - **AdaFair** — see below; it runs in its own virtualenv.
 
@@ -63,19 +66,25 @@ as an explicit error status rather than being silently skipped.
 ## One command
 
 ```bash
-make reproduce          # runs config/smoke.yaml end-to-end
+scripts/seed_tabpfn_cache.sh   # recorded TabPFN cells (skip to recompute them)
+make reproduce-paper           # runs config/paper.yaml end-to-end
 ```
 
 This:
 1. writes `environment.txt` (resolved interpreter + `pip freeze`),
-2. loads German + COMPAS + ACS-Employment (auto-download, cached),
-3. runs the brittleness protocol (smoke: 5 splits) over XGBoost/LightGBM/MLP and
-   the core method set,
+2. loads German + COMPAS + ACS Employment + ACS Public Coverage + Student
+   Dropout (auto-download, cached),
+3. runs the brittleness protocol (5 splits) over XGBoost/LightGBM/MLP —
+   plus TabPFN from the seeded cells (or recomputed, if you installed the
+   licence-gated local weights) — and the full method set,
 4. writes `results/raw/runs.parquet` (one row per run) and
    `results/raw/runs_preproc.parquet`,
 5. emits the four LaTeX tables into `results/tables/`,
 6. writes optional boxplots to `results/figures/`,
 7. prints a total runtime budget and a feasible/structural/unavailable tally.
+
+`make reproduce` (three domains, `config/smoke.yaml`) remains the fast
+validation subset.
 
 Full protocol (25 splits, all datasets/methods/archs — long):
 
@@ -104,13 +113,19 @@ make test                # metric unit tests (hand-computed) + structural feasib
 
 ## Reference outputs of the paper run
 
-`results/reference/` contains the exact artifacts of the run reported in the
-paper (produced 2026-06-13 with `config/smoke.yaml`): the four `.tex` tables,
-`runs.parquet` + `runs_preproc.parquet` (one row per evaluated cell), the three
-`dp_diff_*.pdf` boxplots, and `environment.txt` — the resolved interpreter,
-seeds, and `pip freeze` of that run. Fresh runs write to `results/tables/`,
-`results/raw/`, and `results/figures/` (gitignored), so regenerated outputs can
-be diffed against the reference without overwriting it.
+`results/reference/` contains the exact artifacts of the five-domain run
+reported in the paper (July 2026, `config/paper.yaml`): the four `.tex`
+tables, `runs.parquet` + `runs_preproc.parquet` (one row per evaluated cell),
+the five `dp_diff_*.pdf` boxplots, `environment.txt` (local cells) and
+`environment-tabpfn-h100.txt` (TabPFN cells, GPU node) with the resolved
+interpreters and `pip freeze` of both legs, and `tabpfn_cache/` (the 900
+recorded TabPFN cells). `results/reference/archive/` preserves the earlier
+generations for provenance: the June 2026 three-domain cloud-served run
+(including its 540 cloud TabPFN cells, from which the paper's cloud-vs-local
+drift figure is computed) and the intermediate post-B1-fix three-domain
+artifacts. Fresh runs write to `results/tables/`, `results/raw/`, and
+`results/figures/` (gitignored), so regenerated outputs can be diffed against
+the reference without overwriting it.
 
 ## Table → paper-section mapping
 

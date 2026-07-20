@@ -1,7 +1,5 @@
 # Fairness Reproducibility Benchmark Harness
 
-[![DOI](https://zenodo.org/badge/1303369006.svg)](https://doi.org/10.5281/zenodo.21402914)
-
 A **config-driven, reproducible** benchmark that consolidates and **reproduces
 existing** bias-detection and mitigation methods on existing, regulation-mapped
 tabular datasets, across three model families, under a repeated-resampling
@@ -48,7 +46,7 @@ table (one axis improves while another worsens) is the empirical face of it.
 - **Brittleness** — repeated stratified shuffle-splits with fixed seeds
   (`0..n_splits-1`, identical across methods for paired comparison), stochastic
   models averaged over 3 init seeds. The full protocol (`config/all.yaml`) uses
-  25 splits; the paper's reported run (`config/smoke.yaml`) uses 5 — see
+  25 splits; the paper's reported run (`config/paper.yaml`) uses 5 — see
   "The paper's configuration" below. Reports **distributions** (median, IQR),
   dispersion, rank-instability, and preprocessing-sensitivity. Never single
   points.
@@ -74,26 +72,39 @@ from table files to the paper section.
 ## The paper's configuration
 
 The tables and figures reported in the paper were produced with
-**`config/smoke.yaml`**: German Credit + COMPAS + ACS Employment, four models
-(XGBoost, LightGBM, MLP, TabPFN), all twelve methods, 5 stratified splits ×
-3 preprocessing configs, init seeds {0, 1, 2}. The exact outputs of that run
-(four `.tex` tables, per-run parquets, three boxplot figures) and its resolved
-environment are committed under [results/reference/](results/README.md).
-`config/all.yaml` is the full 25-split, nine-dataset protocol the harness
-additionally wires; it was **not** used for the paper's reported tables.
+**`config/paper.yaml`** (`make reproduce-paper`): one fully open dataset per
+EU AI Act Annex III domain — German Credit, COMPAS, ACS Employment, ACS
+Public Coverage, Student Dropout — four models (XGBoost, LightGBM, MLP,
+TabPFN), all twelve methods, 5 stratified splits × 3 preprocessing configs,
+init seeds {0, 1, 2}; 3,600 cells in total, zero error cells. Note that
+both ACS extracts are restricted to the two largest race categories and
+subsampled **once**, stratified on the target with the global seed
+(`subsample_cap: 5000` in the config), to 5,000 rows — the paper's
+protocol paragraph (§8.2) discloses this; all other datasets run in full. The exact
+outputs of that run (four `.tex` tables, per-run parquets, five boxplot
+figures) and both resolved environments (local CPU cells; TabPFN GPU cells)
+are committed under [results/reference/](results/README.md).
+`config/smoke.yaml` is the fast three-domain validation subset;
+`config/all.yaml` is the 25-split, nine-dataset extended protocol the harness
+additionally wires — neither produced the paper's reported tables.
 
-`python -m repro.finalize --config config/smoke.yaml` regenerates the raw
+`python -m repro.finalize --config config/paper.yaml` regenerates the raw
 parquets and all four tables **from the per-cell cache only** (no model
-fitting, no cloud calls) — useful to re-emit tables after an interrupted run.
-Cells absent from the cache are rendered honestly as `N/A (pending)`.
+fitting) — useful to re-emit tables after an interrupted run. Cells absent
+from the cache are rendered honestly as `N/A (pending)`.
 
-TabPFN is the one architecture whose cells cannot be recomputed locally (it
-is served by the PriorLabs cloud; the paper run was served the TabPFN **v3**
-model, June 2026). The paper run's 540 recorded TabPFN
-cells are therefore shipped in `results/reference/tabpfn_cache/`; run
-`scripts/seed_tabpfn_cache.sh` once and `make reproduce` regenerates the
-full paper tables — TabPFN column included — with **no token and no cloud
-calls**, while every other cell is recomputed locally.
+TabPFN runs **locally on version-pinned open weights** (checkpoint
+`tabpfn-v3-classifier-v3_default.ckpt`, `tabpfn==8.1.0`, per-cell seeds;
+GPU strongly recommended — the reference cells were computed on an H100).
+The weight download requires a one-time PriorLabs licence acceptance, so the
+paper run's 900 TabPFN cells are also shipped in
+`results/reference/tabpfn_cache/`: run `scripts/seed_tabpfn_cache.sh` once
+and `make reproduce-paper` regenerates the full paper tables — TabPFN column
+included — with **no licence, no token, and no GPU**, while every other cell
+is recomputed locally. An earlier cloud-served run (June 2026, also TabPFN
+v3) is preserved under `results/reference/archive/` — the cloud-vs-local
+deviation (mean |Δ| ≈ 0.013 per metric) is reported in the paper and can be
+recomputed from the two shipped cell sets.
 
 ## Feasibility, honestly
 
@@ -127,6 +138,4 @@ Code license: MIT (see [LICENSE](LICENSE)).
 If you use this harness, please cite the survey it accompanies (see
 [CITATION.cff](CITATION.cff)):
 
-> Oleksandr Bezrukov and Patrizio Pelliccione. *Fairness in High-Risk Tabular
-> Decisions: A Survey of Datasets, Bias Detection, and Mitigation under the
-> EU AI Act.*
+> Oleksandr Bezrukov and Patrizio Pelliccione. *Fairness in High-Risk Tabular Decisions under the EU AI Act: A Survey.*
